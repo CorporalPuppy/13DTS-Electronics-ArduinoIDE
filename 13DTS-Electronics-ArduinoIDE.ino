@@ -10,6 +10,14 @@ const int blueButtonPin = 17;
 
 const int buzzerPin = 34;
 
+// Buzzer
+int customMelody[] = {
+  NOTE_C4, NOTE_G3, NOTE_G3, NOTE_A3, NOTE_G3, 0, NOTE_B3, NOTE_C4
+};
+int customNoteDurations[] = {
+  4, 8, 8, 4, 4, 4, 4, 4
+};
+
 //Keypad
 const byte ROWS = 4; // number of rows
 const byte COLS = 4; // number of columns
@@ -44,22 +52,12 @@ void setup() {
   pinMode(redLedPin, OUTPUT);
   pinMode(blueButtonPin, INPUT_PULLDOWN);
   pinMode(redButtonPin, INPUT_PULLDOWN);
+
+  playBuzzer(customMelody, customNoteDurations);
 }
 
-void loop() {
-  // if (millis()-currentTime > 2000){
-  //   if (digitalRead(redLedPin) == LOW){
-  //     digitalWrite(redLedPin, HIGH);
-  //     digitalWrite(greenLedPin, LOW);
-  //   }
-  //   else {
-  //     digitalWrite(redLedPin, LOW);
-  //     digitalWrite(greenLedPin, HIGH);
-  //   }
-  //   currentTime = millis();
-  // }
-  // put your main code here, to run repeatedly:
 
+void loop() {
   // unpressed state is 0
 
   char key = keypad.getKey(); 
@@ -67,14 +65,34 @@ void loop() {
     Serial.println(key);
 };
 
-void debounceButton(int buttonPin, int lastButtonState){
+
+void playBuzzer(int melody[], int noteDurations[]){
+  for (int thisNote = 0; thisNote < 8; thisNote++) {
+    int noteDuration = 1000 / noteDurations[thisNote];
+    tone(buzzerPin, melody[thisNote], noteDuration);  
+
+    int pauseBetweenNotes = noteDuration * 1.30;
+    delay(pauseBetweenNotes);
+    noTone(buzzerPin);
+  }
+}
+
+void debounceButton(int buttonPin, int lastButtonState, int buttonState, int lastDebounceTime, int debounceDelay){
   int reading = digitalRead(buttonPin);
 
   if (reading != lastButtonState){
     lastDebounceTime = millis();
   }
 
-  if ((millis() - )){
+  if ((millis() - lastDebounceTime) > debounceDelay) {
+    // whatever the reading is at, it's been there for longer than the debounce
+    // delay, so take it as the actual current state:
 
+    // if the button state has changed:
+    if (reading != buttonState) {
+      buttonState = reading;
+
+      Serial.println("button pressed");
+    }
   }
 }
