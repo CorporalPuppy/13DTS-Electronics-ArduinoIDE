@@ -1,5 +1,6 @@
 // Credits to randomnerdtutorials.com 
 #include <WiFi.h>
+#include <string>
 #include <Keypad.h>
 #include "pitches.h"
 
@@ -25,7 +26,7 @@ char keys[ROWS][COLS] = {
 {'1','2','3', 'A'},
 {'4','5','6', 'B'},
 {'7','8','9', 'C'},
-{'#','0','*', 'D'}
+{'*','0','#', 'D'}
 };
 
 byte colPins[ROWS] = {26, 25, 33, 32}; // row pinouts of the keypad R1 = D8, R2 = D7, R3 = D6, R4 = D5
@@ -43,6 +44,8 @@ int lastRedButtonState = LOW;
 unsigned long lastDebounceTime = 0;
 unsigned long debounceDelay = 100;
 
+string numpadInput = '';
+
 
 //Functions
 void setup() {
@@ -59,11 +62,14 @@ void setup() {
 
 void loop() {
   // unpressed state is 0
-
-  char key = keypad.getKey(); 
-  if (key != NO_KEY)
-    Serial.println(key);
-};
+  if (keypad.getKey() == "*"){
+    numpadInput = '';
+  }
+  if (keypad.getKey() != "#" or keypad.getKey() != "*" or keypad.getKey() != NO_KEY){
+    numpadInput += keypad.getKey();
+  }
+  Serial.println(numpadInput);
+}
 
 
 void playBuzzer(int melody[], int noteDurations[]){
@@ -76,6 +82,7 @@ void playBuzzer(int melody[], int noteDurations[]){
     noTone(buzzerPin);
   }
 }
+
 
 void debounceButton(int buttonPin, int lastButtonState, int buttonState, int lastDebounceTime, int debounceDelay){
   int reading = digitalRead(buttonPin);
