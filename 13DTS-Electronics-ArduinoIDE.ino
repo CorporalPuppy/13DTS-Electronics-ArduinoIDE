@@ -1,6 +1,5 @@
 // Credits to randomnerdtutorials.com 
 #include <WiFi.h>
-#include <string>
 #include <Keypad.h>
 #include "pitches.h"
 
@@ -44,31 +43,40 @@ int lastRedButtonState = LOW;
 unsigned long lastDebounceTime = 0;
 unsigned long debounceDelay = 100;
 
-string numpadInput = '';
+String numpadInput = "";
 
 
 //Functions
 void setup() {
   Serial.begin(9600);
-  Serial.println("starting");
+  
+  // LED & Button Setups
   pinMode(greenLedPin, OUTPUT);
   pinMode(redLedPin, OUTPUT);
   pinMode(blueButtonPin, INPUT_PULLDOWN);
   pinMode(redButtonPin, INPUT_PULLDOWN);
 
   playBuzzer(customMelody, customNoteDurations);
+
+  Serial.println("starting");
 }
 
 
 void loop() {
-  // unpressed state is 0
-  if (keypad.getKey() == "*"){
-    numpadInput = '';
+  char key = keypad.getKey();
+  if (key != NO_KEY){
+    if (key == '*'){
+      numpadInput = "";
+      Serial.println("cleared");
+    } else if (key == '#'){
+      Serial.print("submitted: ");
+      Serial.println(numpadInput);
+      numpadInput = "";
+    } else {
+      numpadInput += key;
+      Serial.println(numpadInput);
+    }
   }
-  if (keypad.getKey() != "#" or keypad.getKey() != "*" or keypad.getKey() != NO_KEY){
-    numpadInput += keypad.getKey();
-  }
-  Serial.println(numpadInput);
 }
 
 
@@ -81,6 +89,7 @@ void playBuzzer(int melody[], int noteDurations[]){
     delay(pauseBetweenNotes);
     noTone(buzzerPin);
   }
+  Serial.println("ran");
 }
 
 
