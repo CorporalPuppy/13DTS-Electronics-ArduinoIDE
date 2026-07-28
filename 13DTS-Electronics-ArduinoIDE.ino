@@ -10,7 +10,7 @@ const int greenLedPin = 16;
 const int redButtonPin = 5;
 const int blueButtonPin = 17;
 
-const int buzzerPin = 34;
+const int buzzerPin = 21;
 
 // WIFI Settings
 #define AP_SSID "Silver"
@@ -69,6 +69,7 @@ unsigned long previousTime = 0;
 //Functions
 void setup() {
   Serial.begin(115200);
+  Serial.println("starting");
   // Wifi Connection
   WiFi.softAP(AP_SSID, AP_PASS);
   delay(100);
@@ -89,9 +90,7 @@ void setup() {
   pinMode(blueButtonPin, INPUT_PULLDOWN);
   pinMode(redButtonPin, INPUT_PULLDOWN);
 
-  playBuzzer(customMelody, customNoteDurations);
-
-  Serial.println("starting");
+  pinMode(buzzerPin, OUTPUT);
 }
 
 
@@ -99,13 +98,17 @@ void loop() {
   char key = keypad.getKey();
   if (key != NO_KEY){
     if (key == '*'){
+      tone(buzzerPin, 10, 100); // 10hz for 100ms
       numpadInput = "";
       Serial.println("cleared");
     } else if (key == '#'){
+      tone(buzzerPin, 1000, 100); // 1000hz for 100ms
       Serial.print("submitted: ");
       Serial.println(numpadInput);
       numpadInput = "";
     } else {
+      tone(buzzerPin, 120, 100); // 120hz for 100ms
+      delay(200); // to stop accidental debounce changes
       numpadInput += key;
       Serial.println(numpadInput);
     }
@@ -119,7 +122,7 @@ void sendWebsite(){
   // do stuff
 
   // 200 is the timeout time to wait for procces before timeout
-  server.send(200, "text/plain", "") // otherwise replace the empty string with buf containg data
+  server.send(200, "text/plain", ""); // otherwise replace the empty string with buf containg data
 }
 
 
@@ -154,4 +157,25 @@ void debounceButton(int buttonPin, int lastButtonState, int buttonState, int las
       Serial.println("button pressed");
     }
   }
+}
+
+void printWifiStatus() {
+
+  // print the SSID of the network you're attached to:
+  Serial.print("SSID: ");
+  Serial.println(WiFi.SSID());
+
+  // print your WiFi shield's IP address:
+  ip = WiFi.localIP();
+  Serial.print("IP Address: ");
+  Serial.println(ip);
+
+  // print the received signal strength:
+  long rssi = WiFi.RSSI();
+  Serial.print("signal strength (RSSI):");
+  Serial.print(rssi);
+  Serial.println(" dBm");
+  // print where to go in a browser:
+  Serial.print("Open http://");
+  Serial.println(ip);
 }
