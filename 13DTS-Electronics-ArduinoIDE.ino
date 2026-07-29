@@ -13,6 +13,12 @@ const int blueButtonPin = 17;
 const int buzzerPin = 21;
 
 // WIFI Settings
+#define USE_INTRANET
+
+// replace this with your homes intranet connect parameters
+#define LOCAL_SSID "Elijah's S25 Ultra"
+#define LOCAL_PASS "largeocean922"
+
 #define AP_SSID "Silver"
 #define AP_PASS "12345"
 
@@ -20,6 +26,7 @@ char XML[2048];  // the file or data that will be sent (change the 2048 size to 
 char buf[32];  // buffer holder for char operations
 
 IPAddress Actual_IP;
+
 IPAddress PageIP(192,168,1,1);
 IPAddress gateway(192,168,1,1);
 IPAddress subnet(255,255,255,0);
@@ -65,19 +72,33 @@ unsigned long debounceDelay = 100;
 unsigned long currentTime = millis();
 unsigned long previousTime = 0;
 
+// Users
 
 //Functions
 void setup() {
   Serial.begin(115200);
   Serial.println("starting");
   // Wifi Connection
-  WiFi.softAP(AP_SSID, AP_PASS);
-  delay(100);
-  WiFi.softAPConfig(PageIP, gateway, subnet);
-  delay(100);
-  Actual_IP = WiFi.softAPIP();
-  Serial.print("IP address: ");
-  Serial.println(Actual_IP);
+  #ifdef USE_INTRANET
+    WiFi.begin(LOCAL_SSID, LOCAL_PASS);
+    while (WiFi.status() != WL_CONNECTED) {
+      delay(500);
+      Serial.print(".");
+    }
+    Serial.print("IP address: "); Serial.println(WiFi.localIP());
+    Actual_IP = WiFi.localIP();
+  #endif
+
+  #ifndef USE_INTRANET
+    WiFi.softAP(AP_SSID, AP_PASS);
+    delay(100);
+    WiFi.softAPConfig(PageIP, gateway, subnet);
+    delay(100);
+    Actual_IP = WiFi.softAPIP();
+    Serial.print("IP address: ");
+    Serial.println(Actual_IP);
+  #endif
+  
   printWifiStatus();
 
   // Setting Website IP and routes
@@ -97,12 +118,16 @@ void setup() {
 void loop() {
   char key = keypad.getKey();
   if (key != NO_KEY){
-    if (key == '*'){
-      tone(buzzerPin, 10, 100); // 10hz for 100ms
+    if (key == '*'){ // when canceled or delete
+      tone(buzzerPin, 300, 100); // 10hz for 100ms
+      delay(200); // to stop accidental debounce changes
       numpadInput = "";
       Serial.println("cleared");
     } else if (key == '#'){
-      tone(buzzerPin, 1000, 100); // 1000hz for 100ms
+      tone(buzzerPin, 1000, 80);
+      tone(buzzerPin, 1300, 80);
+      tone(buzzerPin, 1500, 80);
+      delay(200);
       Serial.print("submitted: ");
       Serial.println(numpadInput);
       numpadInput = "";
@@ -120,9 +145,9 @@ void loop() {
 
 void sendWebsite(){
   // do stuff
-
+  Serial.println("opening '/'");
   // 200 is the timeout time to wait for procces before timeout
-  server.send(200, "text/plain", ""); // otherwise replace the empty string with buf containg data
+  server.send(200, "text/plain", PAGE_MAIN); // otherwise replace the empty string with buf containg data
 }
 
 
