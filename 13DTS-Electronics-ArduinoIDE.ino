@@ -72,12 +72,11 @@ unsigned long debounceDelay = 100;
 unsigned long currentTime = millis();
 unsigned long previousTime = 0;
 
-// Users
 
 //Functions
 void setup() {
   Serial.begin(115200);
-  Serial.println("starting");
+  Serial.println("Starting");
   // Wifi Connection
   #ifdef USE_INTRANET
     WiFi.begin(LOCAL_SSID, LOCAL_PASS);
