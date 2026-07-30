@@ -57,7 +57,7 @@ byte colPins[ROWS] = {26, 25, 33, 32}; // row pinouts of the keypad R1 = D8, R2 
 byte rowPins[COLS] = {13, 12, 14, 27};    // column pinouts of the keypad C1 = D4, C2 = D3, C3 = D2
 Keypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);
 
-String numpadInput = "";
+char numpadInput[] = "----";
 
 // Button Debounce
 int blueButtonState = LOW;
@@ -103,6 +103,8 @@ void setup() {
 
   // Setting Website IP and routes
   server.on("/", sendWebsite); // determines what functions runs when calling the route
+  server.on("/xml", sendXML);
+
   server.begin();
 
   // LED & Button Setups
@@ -121,8 +123,9 @@ void loop() {
     if (key == '*'){ // when canceled or delete
       tone(buzzerPin, 300, 100); // 10hz for 100ms
       delay(200); // to stop accidental debounce changes
-      numpadInput = "";
+      clearNumpadInput();
       Serial.println("cleared");
+
     } else if (key == '#'){
       tone(buzzerPin, 1000, 80);
       tone(buzzerPin, 1300, 80);
@@ -130,11 +133,17 @@ void loop() {
       delay(200);
       Serial.print("submitted: ");
       Serial.println(numpadInput);
-      numpadInput = "";
+      clearNumpadInput();
+
     } else {
       tone(buzzerPin, 120, 100); // 120hz for 100ms
       delay(200); // to stop accidental debounce changes
-      numpadInput += key;
+      for (int i=0; i<4; i++){
+        if (numpadInput[i] == '-'){
+          numpadInput[i] = key;
+          break;
+        }
+      }
       Serial.println(numpadInput);
     }
   }
@@ -147,7 +156,7 @@ void sendWebsite(){
   // do stuff
   Serial.println("opening '/'");
   // 200 is the timeout time to wait for procces before timeout
-  server.send(200, "text/plain", PAGE_MAIN); // otherwise replace the empty string with buf containg data
+  server.send(200, "text/html", PAGE_MAIN); // otherwise replace the empty string with buf containg data
 }
 
 
@@ -203,4 +212,31 @@ void printWifiStatus() {
   // print where to go in a browser:
   Serial.print("Open http://");
   Serial.println(ip);
+}
+
+void sendXML(){
+  Serial.println("sending xml");
+  strcpy(XML, "<?xml version = '1.0'?>\n<Data>\n");
+  
+  // include all data to be sent here
+  sprintf(buf, "<C0>%c</C0>\n", numpadInput[0]);
+  strcat(XML, buf);
+  sprintf(buf, "<C1>%c</C1>\n", numpadInput[1]);
+  strcat(XML, buf);
+  sprintf(buf, "<C2>%c</C2>\n", numpadInput[2]);
+  strcat(XML, buf);
+  sprintf(buf, "<C3>%c</C3>\n", numpadInput[3]);
+  strcat(XML, buf);
+  
+  strcat(XML, "</Data>\n");
+  
+  Serial.println(XML);
+
+  server.send(200, "text/xml", XML);
+}
+
+void clearNumpadInput(){
+  for (int i=0; i<4; i++){
+    numpadInput[i] = '-';
+  }
 }

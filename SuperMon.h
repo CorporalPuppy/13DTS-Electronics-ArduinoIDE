@@ -231,53 +231,10 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
     <main class="container" style="margin-top:70px">
       <div class="category">Sensor Readings</div>
       <div style="border-radius: 10px !important;">
-      <table style="width:50%">
-      <colgroup>
-        <col span="1" style="background-color:rgb(230,230,230); width: 20%; color:#000000 ;">
-        <col span="1" style="background-color:rgb(200,200,200); width: 15%; color:#000000 ;">
-        <col span="1" style="background-color:rgb(180,180,180); width: 15%; color:#000000 ;">
-      </colgroup>
-      <col span="2"style="background-color:rgb(0,0,0); color:#FFFFFF">
-      <col span="2"style="background-color:rgb(0,0,0); color:#FFFFFF">
-      <col span="2"style="background-color:rgb(0,0,0); color:#FFFFFF">
-      <tr>
-        <th colspan="1"><div class="heading">Pin</div></th>
-        <th colspan="1"><div class="heading">Bits</div></th>
-        <th colspan="1"><div class="heading">Volts</div></th>
-      </tr>
-      <tr>
-        <td><div class="bodytext">Analog pin 34</div></td>
-        <td><div class="tabledata" id = "b0"></div></td>
-        <td><div class="tabledata" id = "v0"></div></td>
-      </tr>
-      <tr>
-        <td><div class="bodytext">Analog pin 35</div></td>
-        <td><div class="tabledata" id = "b1"></div></td>
-        <td><div class="tabledata" id = "v1"></div></td>
-      </tr>
-        <tr>
-        <td><div class="bodytext">Digital switch</div></td>
-        <td><div class="tabledata" id = "switch"></div></td>
-      </tr>
-      </table>
+        <h id="inputEntered">****</h>
+      </div>
+    
     </div>
-    <br>
-    <div class="category">Sensor Controls</div>
-    <br>
-    <div class="bodytext">LED </div>
-    <button type="button" class = "btn" id = "btn0" onclick="ButtonPress0()">Toggle</button>
-    </div>
-    <br>
-    <div class="bodytext">Switch</div>
-    <button type="button" class = "btn" id = "btn1" onclick="ButtonPress1()">Toggle</button>
-    </div>
-    <br>
-    <br>
-    <div class="bodytext">Fan Speed Control (RPM: <span id="fanrpm"></span>)</div>
-    <br>
-    <input type="range" class="fanrpmslider" min="0" max="255" value = "0" width = "0%" oninput="UpdateSlider(this.value)"/>
-    <br>
-    <br>
   </main>
 
   <footer div class="foot" id = "temp" >ESP32 Web Page Creation and Data Update Demo</div></footer>
