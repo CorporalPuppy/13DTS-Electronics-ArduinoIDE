@@ -72,6 +72,18 @@ unsigned long debounceDelay = 100;
 unsigned long currentTime = millis();
 unsigned long previousTime = 0;
 
+// Users Settings
+int noOfUsers = 3
+char userPasswords[noOfUsers][4] = {
+  {'1','2','3','A'},
+  {'4','5','6','B'},
+  {'7','8','9','C'}
+}
+
+String users[noOfUsers] = {
+  "Noah", "Eidan", "Elijah"
+}
+
 
 //Functions
 void setup() {
@@ -113,6 +125,9 @@ void setup() {
   pinMode(redButtonPin, INPUT_PULLDOWN);
 
   pinMode(buzzerPin, OUTPUT);
+
+  // Debug
+  Serial.prinln()
 }
 
 
@@ -135,19 +150,39 @@ void loop() {
       clearNumpadInput();
 
     } else {
-      tone(buzzerPin, 120, 100); // 120hz for 100ms
-      delay(200); // to stop accidental debounce changes
+      // check if there is already 4 inputs inside the numpad
+      bool isFull = true;
       for (int i=0; i<4; i++){
         if (numpadInput[i] == '-'){
-          numpadInput[i] = key;
-          break;
+          isFull = true;
+          break
         }
       }
-      Serial.println(numpadInput);
+      if (!isFull){ // handle true inputs
+        tone(buzzerPin, 120, 100); // 120hz for 100ms
+        delay(200); // to stop accidental debounce changes
+        for (int i=0; i<4; i++){
+          if (numpadInput[i] == '-'){
+            numpadInput[i] = key;
+            break;
+          }
+        }
+        Serial.println(numpadInput);
+      }
     }
   }
 
+
   server.handleClient();
+}
+
+
+void checkUsers(){
+  for (int x=0; i<noOfUsers; i++){ // loop through users passwords
+    for (int y=0; i<4; i++){ // loop through all singular char input
+      if (numpadInput[y] )
+    }
+  }
 }
 
 
@@ -192,8 +227,8 @@ void debounceButton(int buttonPin, int lastButtonState, int buttonState, int las
   }
 }
 
-void printWifiStatus() {
 
+void printWifiStatus() {
   // print the SSID of the network you're attached to:
   Serial.print("SSID: ");
   Serial.println(WiFi.SSID());
@@ -213,8 +248,8 @@ void printWifiStatus() {
   Serial.println(ip);
 }
 
+
 void sendXML(){
-  Serial.println("sending xml");
   strcpy(XML, "<?xml version = '1.0'?>\n<Data>\n");
   
   // include all data to be sent here
@@ -228,13 +263,13 @@ void sendXML(){
   strcat(XML, buf);
   
   strcat(XML, "</Data>\n");
-  
-  Serial.println(XML);
 
   server.send(200, "text/xml", XML);
 }
 
+
 void clearNumpadInput(){
+  // clears the numpad input 
   for (int i=0; i<4; i++){
     numpadInput[i] = '-';
   }

@@ -1,6 +1,6 @@
+// Credits to: https://github.com/KrisKasprzak/ESP32_WebPage.git 
+
 /*
-
-
   OK, ya ready for some fun? HTML + CSS styling + javascript all in and undebuggable environment
 
   one trick I've learned to how to debug HTML and CSS code.
