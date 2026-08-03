@@ -223,6 +223,7 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
             <div class="navheading">DATE</div><br>
             <div class="navdata" id = "time">00:00:00</div>
             <div class="navheading">TIME</div>
+            
           </div>
       </div>
     </header>
@@ -276,11 +277,7 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
       if(this.responseXML != null){
 
         xmlResponse=xmlHttp.responseXML;
-        
-        // get host date and time
-        document.getElementById("time").innerHTML = dt.toLocaleTimeString();
-        document.getElementById("date").innerHTML = dt.toLocaleDateString();
-        
+    
         // Numpad Readings
         xmldoc = xmlResponse.getElementsByTagName("C0");
         message = xmldoc[0].firstChild.nodeValue;
@@ -316,7 +313,10 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
         // a longer timeout
         setTimeout("process()",100);
     }
+  
+  
   </script>
+
 </html>
 
 )=====";
