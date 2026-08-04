@@ -13,7 +13,7 @@ const int blueButtonPin = 17;
 const int buzzerPin = 21;
 
 // WIFI Settings
-#define USE_INTRANET
+//#define USE_INTRANET
 
 // replace this with your homes intranet connect parameters
 #define LOCAL_SSID "Elijah's S25 Ultra"
@@ -74,13 +74,11 @@ unsigned long previousTime = 0;
 
 // Users
 // inspired from: https://forum.arduino.cc/t/esp32-webserver-with-user-and-password-authentication/1117484 
-const char* users[][2] = {
-  {"Admin", "123A"},
-  {"Morni", "456B"}
-};
-const char* passwords[]{
+const char* userPasswords[]{
   "123A", "456B"
 };
+bool signedIn = false;
+int currentUserIndex;
 
 
 //Functions
@@ -131,22 +129,39 @@ void loop() {
   char key = keypad.getKey();
   if (key != NO_KEY){
     if (key == '*'){ // handle cancels/deete/redo
-      tone(buzzerPin, 300, 100);
-      delay(200);
+      
       clearNumpadInput();
       Serial.println("cleared");
 
     } else if (key == '#'){ // handle submits
-      tone(buzzerPin, 1000, 80);
-      tone(buzzerPin, 1300, 80);
-      tone(buzzerPin, 1500, 80);
-      delay(200);
+      
       Serial.print("submitted: ");
       Serial.println(numpadInput);
 
-      if (isNumpadInputFull() == false){Serial.println("Input has not reach 4 characters yet");}
-      else {
-        
+      if (isNumpadInputFull() == false){
+        tone(buzzerPin, 300, 100);
+        delay(200);
+        Serial.println("Input has not reach 4 characters yet");
+      } else {
+  
+        int usersLength = sizeof(userPasswords) / sizeof(userPasswords[0]); // taken from https://www.w3schools.com/cpp/cpp_arrays_size.asp 
+        for (int passwordIndex=0; passwordIndex<usersLength; passwordIndex++){
+          if (signedIn){break;}
+          for (int i=0; i<4; i++){
+            if (numpadInput[i] == userPasswords[passwordIndex][i]){
+              Serial.print("Signed IN!!! as user no: ");
+              Serial.println(passwordIndex);
+
+              tone(buzzerPin, 1000, 80);
+              tone(buzzerPin, 1300, 80);
+              tone(buzzerPin, 1500, 80);
+              delay(200);
+              signedIn = true;
+              currentUserIndex = passwordIndex;
+              break;
+            }
+          }
+        }
       }
       
 
