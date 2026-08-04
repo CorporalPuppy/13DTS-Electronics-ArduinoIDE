@@ -75,8 +75,11 @@ unsigned long previousTime = 0;
 // Users
 // inspired from: https://forum.arduino.cc/t/esp32-webserver-with-user-and-password-authentication/1117484 
 const char* users[][2] = {
-  {"admin", "123A"},
-  {"Morningstar", "456B"}
+  {"Admin", "123A"},
+  {"Morni", "456B"}
+};
+const char* passwords[]{
+  "123A", "456B"
 };
 
 
@@ -127,31 +130,46 @@ void setup() {
 void loop() {
   char key = keypad.getKey();
   if (key != NO_KEY){
-    if (key == '*'){ // when canceled or delete
-      tone(buzzerPin, 300, 100); // 10hz for 100ms
-      delay(200); // to stop accidental debounce changes
+    if (key == '*'){ // handle cancels/deete/redo
+      tone(buzzerPin, 300, 100);
+      delay(200);
       clearNumpadInput();
       Serial.println("cleared");
 
-    } else if (key == '#'){
+    } else if (key == '#'){ // handle submits
       tone(buzzerPin, 1000, 80);
       tone(buzzerPin, 1300, 80);
       tone(buzzerPin, 1500, 80);
       delay(200);
       Serial.print("submitted: ");
       Serial.println(numpadInput);
+
+      if (isNumpadInputFull() == false){Serial.println("Input has not reach 4 characters yet");}
+      else {
+        
+      }
+      
+
       clearNumpadInput();
 
-    } else {
-      tone(buzzerPin, 120, 100); // 120hz for 100ms
-      delay(200); // to stop accidental debounce changes
-      for (int i=0; i<4; i++){
-        if (numpadInput[i] == '-'){
-          numpadInput[i] = key;
-          break;
+    } else { // handle char input
+      bool isFull = isNumpadInputFull();
+
+      // handle if numpad is already full
+      if (isFull){
+        tone(buzzerPin, 300, 100);
+        delay(200);
+      } else {
+        tone(buzzerPin, 120, 100);
+        delay(200);
+        for (int i=0; i<4; i++){
+          if (numpadInput[i] == '-'){
+            numpadInput[i] = key;
+            break;
+          }
         }
+        Serial.println(numpadInput);
       }
-      Serial.println(numpadInput);
     }
   }
 
@@ -254,4 +272,19 @@ void clearNumpadInput(){
   for (int i=0; i<4; i++){
     numpadInput[i] = '-';
   }
+}
+
+
+bool isNumpadInputFull(){
+  // Check if numpad input is full
+  bool isFull = false;
+  for (int i=0; i<4; i++){
+    if (numpadInput[i] == '-'){
+      break;
+    }
+    if (i == 3){
+      isFull = true;
+    }
+  }
+  return isFull;
 }
