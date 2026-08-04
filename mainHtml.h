@@ -269,7 +269,8 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
       var char1;
       var char2;
       var char3;
-
+      
+      var dt = new Date();
       var xmlResponse;
       var xmldoc;
     
@@ -277,7 +278,9 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
       if(this.responseXML != null){
 
         xmlResponse=xmlHttp.responseXML;
-    
+        document.getElementById("time").innerHTML = dt.toLocaleTimeString();
+        document.getElementById("date").innerHTML = dt.toLocaleDateString();
+
         // Numpad Readings
         xmldoc = xmlResponse.getElementsByTagName("C0");
         message = xmldoc[0].firstChild.nodeValue;

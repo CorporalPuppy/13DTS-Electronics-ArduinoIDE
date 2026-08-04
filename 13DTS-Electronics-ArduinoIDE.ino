@@ -20,7 +20,7 @@ const int buzzerPin = 21;
 #define LOCAL_PASS "largeocean922"
 
 #define AP_SSID "Silver"
-#define AP_PASS "12345"
+#define AP_PASS "012345678"
 
 char XML[2048];  // the file or data that will be sent (change the 2048 size to somthing appropriate)
 char buf[32];  // buffer holder for char operations
@@ -90,12 +90,13 @@ void setup() {
   #endif
 
   #ifndef USE_INTRANET
+    Serial.println("Setting AP (Access Point)…");
     WiFi.softAP(AP_SSID, AP_PASS);
     delay(100);
     WiFi.softAPConfig(PageIP, gateway, subnet);
     delay(100);
     Actual_IP = WiFi.softAPIP();
-    Serial.print("IP address: ");
+    Serial.print("AP IP address: ");
     Serial.println(Actual_IP);
   #endif
   
@@ -193,29 +194,38 @@ void debounceButton(int buttonPin, int lastButtonState, int buttonState, int las
   }
 }
 
+
 void printWifiStatus() {
+  #ifdef USE_INTRANET
+    // print the SSID of the network you're attached to:
+    Serial.print("SSID: ");
+    Serial.println(WiFi.SSID());
 
-  // print the SSID of the network you're attached to:
-  Serial.print("SSID: ");
-  Serial.println(WiFi.SSID());
+    // print your WiFi shield's IP address:
+    Serial.print("IP Address: ");
+    Serial.println(WiFi.localIP());
 
-  // print your WiFi shield's IP address:
-  ip = WiFi.localIP();
-  Serial.print("IP Address: ");
-  Serial.println(ip);
+     // print the received signal strength:
+    long rssi = WiFi.RSSI();
+    Serial.print("signal strength (RSSI):");
+    Serial.print(rssi);
+    Serial.println(" dBm");
+    // print where to go in a browser:
+    Serial.print("Open http://");
+    Serial.println(ip);
+  #endif
 
-  // print the received signal strength:
-  long rssi = WiFi.RSSI();
-  Serial.print("signal strength (RSSI):");
-  Serial.print(rssi);
-  Serial.println(" dBm");
-  // print where to go in a browser:
-  Serial.print("Open http://");
-  Serial.println(ip);
+  #ifndef USE_INTRANET
+    Serial.print("AP SSID: ");
+    Serial.println(AP_SSID);
+
+    Serial.print("AP IP Address: ");
+    Serial.println(WiFi.softAPIP());
+  #endif
 }
 
+
 void sendXML(){
-  Serial.println("sending xml");
   strcpy(XML, "<?xml version = '1.0'?>\n<Data>\n");
   
   // include all data to be sent here
@@ -229,11 +239,10 @@ void sendXML(){
   strcat(XML, buf);
   
   strcat(XML, "</Data>\n");
-  
-  Serial.println(XML);
 
   server.send(200, "text/xml", XML);
 }
+
 
 void clearNumpadInput(){
   for (int i=0; i<4; i++){
