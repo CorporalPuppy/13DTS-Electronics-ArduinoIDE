@@ -5,12 +5,17 @@
 #include "pitches.h"
 #include "mainHtml.h" //stores the html file
 
+// handle current door states
 const int redLedPin = 4;
 const int greenLedPin = 16;
+
 const int redButtonPin = 5;
 const int blueButtonPin = 17;
 
 const int buzzerPin = 21;
+
+// Servo
+const int 
 
 // WIFI Settings
 //#define USE_INTRANET
@@ -163,8 +168,6 @@ void loop() {
           }
         }
       }
-      
-
       clearNumpadInput();
 
     } else { // handle char input
@@ -188,6 +191,9 @@ void loop() {
     }
   }
 
+  if (signedIn){toggleDoorLock();}
+
+  handleLEDStates();
   server.handleClient();
 }
 
@@ -302,4 +308,17 @@ bool isNumpadInputFull(){
     }
   }
   return isFull;
+}
+
+
+void toggleDoorLock(){
+  // toggle door lock here
+
+  signedIn = false;
+  currentUserIndex = 0;
+}
+
+
+void handleLEDStates(){
+  
 }
