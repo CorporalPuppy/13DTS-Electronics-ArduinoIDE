@@ -73,6 +73,12 @@ unsigned long currentTime = millis();
 unsigned long previousTime = 0;
 
 // Users
+// inspired from: https://forum.arduino.cc/t/esp32-webserver-with-user-and-password-authentication/1117484 
+const char* users[][2] = {
+  {"admin", "123A"},
+  {"Morningstar", "456B"}
+};
+
 
 //Functions
 void setup() {
