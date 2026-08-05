@@ -2,6 +2,7 @@
 #include <WiFi.h>
 #include <WebServer.h>
 #include <Keypad.h>
+#include <ESP32Servo.h>
 #include "pitches.h"
 #include "mainHtml.h" //stores the html file
 
@@ -15,7 +16,9 @@ const int blueButtonPin = 17;
 const int buzzerPin = 21;
 
 // Servo
-const int 
+const int servoPin = 18;
+Servo myservo;
+
 
 // WIFI Settings
 //#define USE_INTRANET
@@ -126,6 +129,8 @@ void setup() {
   pinMode(blueButtonPin, INPUT_PULLDOWN);
   pinMode(redButtonPin, INPUT_PULLDOWN);
 
+  myservo.attach(servoPin);
+  myservo.write(0);
   pinMode(buzzerPin, OUTPUT);
 }
 
@@ -152,19 +157,23 @@ void loop() {
         int usersLength = sizeof(userPasswords) / sizeof(userPasswords[0]); // taken from https://www.w3schools.com/cpp/cpp_arrays_size.asp 
         for (int passwordIndex=0; passwordIndex<usersLength; passwordIndex++){
           if (signedIn){break;}
+          int correctMatch = 0;
+
           for (int i=0; i<4; i++){
             if (numpadInput[i] == userPasswords[passwordIndex][i]){
-              Serial.print("Signed IN!!! as user no: ");
-              Serial.println(passwordIndex);
+              correctMatch += 1;}
+          }
+          if (correctMatch == 4){
+            Serial.print("Signed IN!!! as user no: ");
+            Serial.println(passwordIndex);
 
-              tone(buzzerPin, 1000, 80);
-              tone(buzzerPin, 1300, 80);
-              tone(buzzerPin, 1500, 80);
-              delay(200);
-              signedIn = true;
-              currentUserIndex = passwordIndex;
-              break;
-            }
+            tone(buzzerPin, 1000, 80);
+            tone(buzzerPin, 1300, 80);
+            tone(buzzerPin, 1500, 80);
+            delay(200);
+            signedIn = true;
+            currentUserIndex = passwordIndex;
+            break;
           }
         }
       }
@@ -312,8 +321,13 @@ bool isNumpadInputFull(){
 
 
 void toggleDoorLock(){
+  Serial.println("toggling");
   // toggle door lock here
-
+  int currentPos = myservo.read();
+  if (currentPos>90){myservo.write(0);}
+  else {myservo.write(180);}
+  Serial.print("Current Reading: ");
+  Serial.println(myservo.read());
   signedIn = false;
   currentUserIndex = 0;
 }
