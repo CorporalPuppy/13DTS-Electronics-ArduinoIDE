@@ -88,11 +88,12 @@ const char* userPasswords[]{
 bool signedIn = false;
 int currentUserIndex;
 
+int isLocked = true;
+
 
 //Functions
 void setup() {
   Serial.begin(115200);
-  Serial.println("starting");
   // Wifi Connection
   #ifdef USE_INTRANET
     WiFi.begin(LOCAL_SSID, LOCAL_PASS);
@@ -132,6 +133,8 @@ void setup() {
   myservo.attach(servoPin);
   myservo.write(0);
   pinMode(buzzerPin, OUTPUT);
+
+  Serial.println("Finished Setup");
 }
 
 
@@ -321,6 +324,8 @@ bool isNumpadInputFull(){
 
 
 void toggleDoorLock(){
+  isLocked = !isLocked;
+
   Serial.println("toggling");
   // toggle door lock here
   int currentPos = myservo.read();
@@ -334,5 +339,11 @@ void toggleDoorLock(){
 
 
 void handleLEDStates(){
-  
+  if (isLocked){
+    digitalWrite(redLedPin, HIGH);
+    digitalWrite(greenLedPin, LOW);
+  } else{
+    digitalWrite(redLedPin, LOW);
+    digitalWrite(greenLedPin, HIGH);
+  }
 }
