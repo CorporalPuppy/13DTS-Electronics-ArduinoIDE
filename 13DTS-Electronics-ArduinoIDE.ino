@@ -329,10 +329,16 @@ void toggleDoorLock(){
   Serial.println("toggling");
   // toggle door lock here
   int currentPos = myservo.read();
-  if (currentPos>90){myservo.write(0);}
-  else {myservo.write(180);}
+  for (int pos=0; pos<180; pos+=20){
+    Serial.print("servo is ");Serial.println(myservo.read());
+    myservo.write(pos);
+    delay(500);
+  }
+
+  
   Serial.print("Current Reading: ");
   Serial.println(myservo.read());
+
   signedIn = false;
   currentUserIndex = 0;
 }
