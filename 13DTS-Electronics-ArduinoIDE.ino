@@ -18,7 +18,7 @@ const int buzzerPin = 21;
 // Servo
 const int servoPin = 18;
 Servo myservo;
-
+int servoPos = 0;
 
 // WIFI Settings
 //#define USE_INTRANET
@@ -131,7 +131,7 @@ void setup() {
   pinMode(redButtonPin, INPUT_PULLDOWN);
 
   myservo.attach(servoPin);
-  myservo.write(0);
+  myservo.write(servoPos);
   pinMode(buzzerPin, OUTPUT);
 
   Serial.println("Finished Setup");
@@ -142,7 +142,8 @@ void loop() {
   char key = keypad.getKey();
   if (key != NO_KEY){
     if (key == '*'){ // handle cancels/deete/redo
-      
+      tone(buzzerPin, 300, 100);
+      delay(200);
       clearNumpadInput();
       Serial.println("cleared");
 
@@ -328,16 +329,8 @@ void toggleDoorLock(){
 
   Serial.println("toggling");
   // toggle door lock here
-  int currentPos = myservo.read();
-  for (int pos=0; pos<180; pos+=20){
-    Serial.print("servo is ");Serial.println(myservo.read());
-    myservo.write(pos);
-    delay(500);
-  }
-
-  
-  Serial.print("Current Reading: ");
-  Serial.println(myservo.read());
+  if (servoPos > 90){myservo.write(0);}
+  else {myservo.write(180);}
 
   signedIn = false;
   currentUserIndex = 0;
