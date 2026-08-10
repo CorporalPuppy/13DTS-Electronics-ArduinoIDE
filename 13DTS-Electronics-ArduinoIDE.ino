@@ -206,6 +206,9 @@ void loop() {
 
   if (signedIn){toggleDoorLock();}
 
+  // maintain servo
+  myservo.write(servoPos);
+
   handleLEDStates();
   server.handleClient();
 }
@@ -329,8 +332,11 @@ void toggleDoorLock(){
 
   Serial.println("toggling");
   // toggle door lock here
-  if (servoPos > 90){myservo.write(0);}
-  else {myservo.write(180);}
+  if (servoPos > 45){
+    servoPos = 0;
+  } else {
+    servoPos = 90;
+  }
 
   signedIn = false;
   currentUserIndex = 0;
