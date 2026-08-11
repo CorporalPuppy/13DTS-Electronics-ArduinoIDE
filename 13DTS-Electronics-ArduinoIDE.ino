@@ -19,6 +19,8 @@ const int buzzerPin = 21;
 const int servoPin = 18;
 Servo myservo;
 int servoPos = 0;
+int closedPos = 0;
+int openPos = 90;
 
 // WIFI Settings
 //#define USE_INTRANET
@@ -331,12 +333,8 @@ void toggleDoorLock(){
   isLocked = !isLocked;
 
   Serial.println("toggling");
-  // toggle door lock here
-  if (servoPos > 45){
-    servoPos = 0;
-  } else {
-    servoPos = 90;
-  }
+  if (servoPos == openPos){servoPos=closedPos;}
+  else{servoPos=openPos;}
 
   signedIn = false;
   currentUserIndex = 0;
