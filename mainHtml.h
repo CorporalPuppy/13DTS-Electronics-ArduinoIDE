@@ -240,6 +240,11 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
             </tr>
         </table>
       </div>
+      <div class="category">Controls</div>
+      <div class="bodytext">
+        <button type="button" class="btn" id="button0" onclick="buttonPress0()">Submit</button>
+        <button type="button" class="btn" id="button1" onclick="buttonPress1()">Submit</button>
+      </div>
     </main>
 
     <footer div class="foot" id = "temp" >ESP32 Web Page Creation and Data Update Demo</div></footer>
@@ -316,7 +321,14 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
         // a longer timeout
         setTimeout("process()",100);
     }
-  
+    
+    // handle numpad inputs through html
+    function buttonPress0(){
+      var xhttp = new XMLHttpRequest();
+      var message;
+      xhttp.open("PUT", "BUTTON0", false);
+      xhttp.send();
+    }
   
   </script>
 

@@ -57,10 +57,10 @@ int customNoteDurations[] = {
 const byte ROWS = 4; // number of rows
 const byte COLS = 4; // number of columns
 char keys[ROWS][COLS] = {
-{'1','2','3', 'A'},
-{'4','5','6', 'B'},
-{'7','8','9', 'C'},
-{'*','0','#', 'D'}
+{'1','2','3','A'},
+{'4','5','6','B'},
+{'7','8','9','C'},
+{'*','0','#','D'}
 };
 
 byte colPins[ROWS] = {26, 25, 33, 32}; // row pinouts of the keypad R1 = D8, R2 = D7, R3 = D6, R4 = D5
@@ -125,6 +125,26 @@ void setup() {
   server.on("/xml", sendXML);
 
   server.begin();
+  
+  // for (int i=0;i<16;i++){ //https://coddy.tech/learn/c/logic_and_flow/using_strcat 
+  //   char tempStringContainer[9] = "/BUTTON"
+  //   char tempDestinationContainer[15] = 
+  //   strcat(tempStringContainer, i);
+  //   server.on(tempStringContainer, proccesButton0);
+  // }
+  // based on this
+  server.on("/BUTTON0", proccesButton0);
+  server.on("/BUTTON1", proccesButton1);
+  server.on("/BUTTON2", proccesButton2);
+  server.on("/BUTTON3", proccesButton3);
+  server.on("/BUTTON4", proccesButton4);
+  server.on("/BUTTON5", proccesButton5);
+  server.on("/BUTTON6", proccesButton6);
+  server.on("/BUTTON7", proccesButton7);
+  server.on("/BUTTON8", proccesButton8);
+  server.on("/BUTTON9", proccesButton9);
+  server.on("/BUTTON10", proccesButton10);
+
 
   // LED & Button Setups
   pinMode(greenLedPin, OUTPUT);
