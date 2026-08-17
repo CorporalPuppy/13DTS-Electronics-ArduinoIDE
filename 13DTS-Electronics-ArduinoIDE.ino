@@ -19,8 +19,8 @@ const int buzzerPin = 21;
 const int servoPin = 18;
 Servo myservo;
 int servoPos = 0;
-int closedPos = 0;
-int openPos = 90;
+int closedPos = 110;
+int openPos = 0;
 
 // WIFI Settings
 //#define USE_INTRANET
@@ -90,7 +90,7 @@ const char* userPasswords[]{
 bool signedIn = false;
 int currentUserIndex;
 
-int isLocked = true;
+int isLocked = false;
 
 
 //Functions
@@ -350,11 +350,14 @@ bool isNumpadInputFull(){
 
 
 void toggleDoorLock(){
-  isLocked = !isLocked;
-
   Serial.println("toggling");
-  if (servoPos == openPos){servoPos=closedPos;}
-  else{servoPos=openPos;}
+  if (servoPos == openPos){
+    servoPos=closedPos;
+    isLocked = true;
+  } else {
+    servoPos=openPos;
+    isLocked = false;
+  }
 
   signedIn = false;
   currentUserIndex = 0;
