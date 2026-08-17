@@ -241,9 +241,9 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
         </table>
       </div>
       <div class="category">Controls</div>
-      <div class="bodytext">
-        <button type="button" class="btn" id="button0" onclick="buttonPress0()">Submit</button>
-        <button type="button" class="btn" id="button1" onclick="buttonPress1()">Submit</button>
+      <div class="bodytext" id="numpadContainer">
+        <button type="button" class="btn" id="button0" onclick="buttonPress0()">1</button>
+        <button type="button" class="btn" id="button1" onclick="buttonPress1()">2</button>
       </div>
     </main>
 
@@ -256,6 +256,22 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
   
     // global variable visible to all java functions
     var xmlHttp=createXmlHttpObject();
+
+    // initlizae buttons
+    // credit: https://stackoverflow.com/questions/32848002/how-to-use-javascript-for-loop-to-create-buttons 
+    document.addEventListener("DOMContentLoaded", function(event){ 
+    var buttonsWanted = 16;
+    var doc = document;
+    var docFrag = document.createDocumentFragment();
+
+    for(var x = 0; x < buttonsWanted; x++){
+      var button = doc.createElement('button');
+      button.setAttribute('text', 'yourtext');
+      
+      docFrag.appendChild(button);
+    }
+
+    doc.getElementById('numpadContainer').appendChild(docFrag);});
 
     // function to create XML object
     function createXmlHttpObject(){
