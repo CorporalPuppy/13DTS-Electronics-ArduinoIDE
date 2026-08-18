@@ -371,5 +371,7 @@ void handleLEDStates(){
 
 void proccesButton(){
   String inputChar = server.arg("VALUE");
+  Serial.println(inputChar);
   handleNewCharInput(inputChar[0]);
+  server.send(200, "text/html", PAGE_MAIN);
 }

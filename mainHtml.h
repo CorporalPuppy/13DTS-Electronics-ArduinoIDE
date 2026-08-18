@@ -183,9 +183,6 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
       <div class="category">Controls</div>
       <div id="numpadContainer">
       	<table id="numpadTable"></table>
-      
-        <button type="button" class="btn" id="button0" onclick="buttonPress0()">1</button>
-        <button type="button" class="btn" id="button1" onclick="buttonPress1()">2</button>
       </div>
     </main>
 
@@ -225,7 +222,9 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
             button.setAttribute('type', 'button');
             button.setAttribute('class', 'btn');
             button.setAttribute('id', 'btn');
-            button.setAttribute('onclick', "buttonPress('charKeys[x][y]')"); // double checked with https://www.geeksforgeeks.org/javascript/javascript-pass-string-parameter-in-onclick-function/ 
+            // f strings equivalent in here: https://www.geeksforgeeks.org/python/javascript-equivalent-of-python-f-string/ 
+            const functionParamString = "buttonPress("+charKeys[x][y]+")";
+            button.setAttribute('onclick', functionParamString); // double checked with https://www.geeksforgeeks.org/javascript/javascript-pass-string-parameter-in-onclick-function/ 
             button.innerHTML=charKeys[x][y];
 
             tableRow.appendChild(button);
