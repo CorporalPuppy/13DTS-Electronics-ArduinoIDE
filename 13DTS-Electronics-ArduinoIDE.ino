@@ -133,18 +133,8 @@ void setup() {
   //   server.on(tempStringContainer, proccesButton0);
   // }
   // based on this
-  server.on("/BUTTON0", proccesButton0);
-  server.on("/BUTTON1", proccesButton1);
-  server.on("/BUTTON2", proccesButton2);
-  server.on("/BUTTON3", proccesButton3);
-  server.on("/BUTTON4", proccesButton4);
-  server.on("/BUTTON5", proccesButton5);
-  server.on("/BUTTON6", proccesButton6);
-  server.on("/BUTTON7", proccesButton7);
-  server.on("/BUTTON8", proccesButton8);
-  server.on("/BUTTON9", proccesButton9);
-  server.on("/BUTTON10", proccesButton10);
-
+  server.on("/BUTTONPRESS", proccesButton);
+ 
 
   // LED & Button Setups
   pinMode(greenLedPin, OUTPUT);
@@ -163,7 +153,21 @@ void setup() {
 void loop() {
   char key = keypad.getKey();
   if (key != NO_KEY){
-    if (key == '*'){ // handle cancels/deete/redo
+    handleNewCharInput(key);
+  }
+
+  if (signedIn){toggleDoorLock();}
+
+  // maintain servo
+  myservo.write(servoPos);
+
+  handleLEDStates();
+  server.handleClient();
+}
+
+
+void handleNewCharInput(char key){
+  if (key == '*'){ // handle cancels/deete/redo
       tone(buzzerPin, 300, 100);
       delay(200);
       clearNumpadInput();
@@ -224,15 +228,6 @@ void loop() {
         Serial.println(numpadInput);
       }
     }
-  }
-
-  if (signedIn){toggleDoorLock();}
-
-  // maintain servo
-  myservo.write(servoPos);
-
-  handleLEDStates();
-  server.handleClient();
 }
 
 
@@ -372,4 +367,9 @@ void handleLEDStates(){
     digitalWrite(redLedPin, LOW);
     digitalWrite(greenLedPin, HIGH);
   }
+}
+
+void proccesButton(){
+  String inputChar = server.arg("VALUE");
+  handleNewCharInput(inputChar[0]);
 }

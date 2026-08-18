@@ -1,63 +1,3 @@
-/*
-
-
-  OK, ya ready for some fun? HTML + CSS styling + javascript all in and undebuggable environment
-
-  one trick I've learned to how to debug HTML and CSS code.
-
-  get all your HTML code (from html to /html) and past it into this test site
-  muck with the HTML and CSS code until it's what you want
-  https://www.w3schools.com/html/tryit.asp?filename=tryhtml_intro
-
-  No clue how to debug javascrip other that write, compile, upload, refresh, guess, repeat
-
-  I'm using class designators to set styles and id's for data updating
-  for example:
-  the CSS class .tabledata defines with the cell will look like
-  <td><div class="tabledata" id = "switch"></div></td>
-
-  the XML code will update the data where id = "switch"
-  java script then uses getElementById
-  document.getElementById("switch").innerHTML="Switch is OFF";
-
-
-  .. now you can have the class define the look AND the class update the content, but you will then need
-  a class for every data field that must be updated, here's what that will look like
-  <td><div class="switch"></div></td>
-
-  the XML code will update the data where class = "switch"
-  java script then uses getElementsByClassName
-  document.getElementsByClassName("switch")[0].style.color=text_color;
-
-
-  the main general sections of a web page are the following and used here
-
-  <html>
-    <style>
-    // dump CSS style stuff in here
-    </style>
-    <body>
-      <header>
-      // put header code for cute banners here
-      </header>
-      <main>
-      // the buld of your web page contents
-      </main>
-      <footer>
-      // put cute footer (c) 2021 xyz inc type thing
-      </footer>
-    </body>
-    <script>
-    // you java code between these tags
-    </script>
-  </html>
-
-
-*/
-
-// note R"KEYWORD( html page code )KEYWORD"; 
-// again I hate strings, so char is it and this method let's us write naturally
-
 const char PAGE_MAIN[] PROGMEM = R"=====(
 
 <!DOCTYPE html>
@@ -241,7 +181,9 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
         </table>
       </div>
       <div class="category">Controls</div>
-      <div class="bodytext" id="numpadContainer">
+      <div id="numpadContainer">
+      	<table id="numpadTable"></table>
+      
         <button type="button" class="btn" id="button0" onclick="buttonPress0()">1</button>
         <button type="button" class="btn" id="button1" onclick="buttonPress1()">2</button>
       </div>
@@ -264,14 +206,36 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
     var doc = document;
     var docFrag = document.createDocumentFragment();
 
-    for(var x = 0; x < buttonsWanted; x++){
-      var button = doc.createElement('button');
-      button.setAttribute('text', 'yourtext');
-      
-      docFrag.appendChild(button);
-    }
+    let charKeys = [ // using https://www.freecodecamp.org/news/javascript-2d-arrays/ 
+      ['1','2','3','A'],
+      ['4','5','6','B'],
+      ['7','8','9','C'],
+      ['*','0','#','D']
+    ];
 
-    doc.getElementById('numpadContainer').appendChild(docFrag);});
+    let rows=4;
+    let cols=4;
+
+    for(var x=0; x<rows; x++){
+    	var tableRow = doc.createElement('tr');
+        
+        for(var y=0; y<cols; y++){
+        	var button = doc.createElement('button');
+      
+            button.setAttribute('type', 'button');
+            button.setAttribute('class', 'btn');
+            button.setAttribute('id', 'btn');
+            button.setAttribute('onclick', "buttonPress('charKeys[x][y]')"); // double checked with https://www.geeksforgeeks.org/javascript/javascript-pass-string-parameter-in-onclick-function/ 
+            button.innerHTML=charKeys[x][y];
+
+            tableRow.appendChild(button);
+        }
+        
+        docFrag.appendChild(tableRow);
+    }
+    
+    doc.getElementById('numpadTable').appendChild(docFrag);});
+    
 
     // function to create XML object
     function createXmlHttpObject(){
@@ -339,15 +303,16 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
     }
     
     // handle numpad inputs through html
-    function buttonPress0(){
+    function buttonPress(inputChar){
       var xhttp = new XMLHttpRequest();
       var message;
-      xhttp.open("PUT", "BUTTON0", false);
+      xhttp.open("PUT", "BUTTONPRESS?VALUE="+inputChar, true);
       xhttp.send();
     }
   
   </script>
 
 </html>
+
 
 )=====";
