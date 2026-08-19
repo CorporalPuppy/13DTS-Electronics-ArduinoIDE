@@ -123,7 +123,7 @@ void setup() {
   // Setting Website IP and routes
   server.on("/", sendWebsite); // determines what functions runs when calling the route
   server.on("/xml", sendXML);
-
+  server.on("/BUTTONPRESS", proccesButton);
   server.begin();
   
   // for (int i=0;i<16;i++){ //https://coddy.tech/learn/c/logic_and_flow/using_strcat 
@@ -133,7 +133,7 @@ void setup() {
   //   server.on(tempStringContainer, proccesButton0);
   // }
   // based on this
-  server.on("/BUTTONPRESS", proccesButton);
+  
  
 
   // LED & Button Setups
@@ -373,5 +373,5 @@ void proccesButton(){
   String inputChar = server.arg("VALUE");
   Serial.println(inputChar);
   handleNewCharInput(inputChar[0]);
-  server.send(200, "text/html", PAGE_MAIN);
+  server.send(200, "text/plain", "OK");
 }

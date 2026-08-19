@@ -223,7 +223,7 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
             button.setAttribute('class', 'btn');
             button.setAttribute('id', 'btn');
             // f strings equivalent in here: https://www.geeksforgeeks.org/python/javascript-equivalent-of-python-f-string/ 
-            const functionParamString = "buttonPress("+charKeys[x][y]+")";
+            const functionParamString = "buttonPress('"+charKeys[x][y]+"'')";
             button.setAttribute('onclick', functionParamString); // double checked with https://www.geeksforgeeks.org/javascript/javascript-pass-string-parameter-in-onclick-function/ 
             button.innerHTML=charKeys[x][y];
 
@@ -305,7 +305,7 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
     function buttonPress(inputChar){
       var xhttp = new XMLHttpRequest();
       var message;
-      xhttp.open("PUT", "BUTTONPRESS?VALUE="+inputChar, true);
+      xhttp.open("PUT", "/BUTTONPRESS?VALUE="+inputChar, true);
       xhttp.send();
     }
   
