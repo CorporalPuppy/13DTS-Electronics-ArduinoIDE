@@ -20,7 +20,7 @@ const int servoPin = 18;
 Servo myservo;
 int servoPos = 0;
 int closedPos = 110;
-int openPos = 0;
+int openPos = 10;
 
 // WIFI Settings
 //#define USE_INTRANET
@@ -315,7 +315,13 @@ void sendXML(){
   strcat(XML, buf);
   sprintf(buf, "<C3>%c</C3>\n", numpadInput[3]);
   strcat(XML, buf);
-  
+
+  // handle door state data
+  int isLockedBit;
+  if (isLocked){isLockedBit=1;}else{isLockedBit=0;}
+  sprintf(buf, "<DS>%d</DS>\n", isLockedBit);
+  strcat(XML, buf);
+
   strcat(XML, "</Data>\n");
 
   server.send(200, "text/xml", XML);

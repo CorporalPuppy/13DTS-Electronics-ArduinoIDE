@@ -169,6 +169,29 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
     </header>
   
     <main class="container" style="margin-top:70px">
+      <div class="category">Readings State</div>
+      <div style="border-radius: 10px !important;">
+        <table style="width: 50%;">
+          <colgroup>
+            <col span="1" style="background-color:rgb(230,230,230); width: 20%; color:#000000 ;">
+            <col span="1" style="background-color:rgb(200,200,200); width: 15%; color:#000000 ;">
+            <col span="1" style="background-color:rgb(180,180,180); width: 15%; color:#000000 ;">
+          </colgroup>
+          <col span="2"style="background-color:rgb(0,0,0); color:#FFFFFF">
+        <col span="2"style="background-color:rgb(0,0,0); color:#FFFFFF">
+        <col span="2"style="background-color:rgb(0,0,0); color:#FFFFFF">
+
+        <tr>
+          <th colspan="1"><div class="heading">Name</div></th>
+          <th colspan="1"><div class="heading">State</div></th>
+        </tr>
+        <tr>
+          <td><div class="bodytext">Door State</div></td>
+          <td><div class="tabledata" id = "doorState"></div></td>
+        </tr>
+        </table>
+      </div>
+
       <div class="category">Numpad Readings</div>
       <div style="border-radius: 10px !important;">
         <table style="width: 50%;">
@@ -180,7 +203,8 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
             </tr>
         </table>
       </div>
-      <div class="category">Controls</div>
+
+      <div class="category">Numpad Keys</div>
       <div id="numpadContainer">
       	<table id="numpadTable"></table>
       </div>
@@ -223,7 +247,7 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
             button.setAttribute('class', 'btn');
             button.setAttribute('id', 'btn');
             // f strings equivalent in here: https://www.geeksforgeeks.org/python/javascript-equivalent-of-python-f-string/ 
-            const functionParamString = "buttonPress('"+charKeys[x][y]+"'')";
+            const functionParamString = "buttonPress('"+charKeys[x][y]+"')";
             button.setAttribute('onclick', functionParamString); // double checked with https://www.geeksforgeeks.org/javascript/javascript-pass-string-parameter-in-onclick-function/ 
             button.innerHTML=charKeys[x][y];
 
@@ -261,6 +285,7 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
       // get the xml stream
       if(this.responseXML != null){
 
+        // date and specifics
         xmlResponse=xmlHttp.responseXML;
         document.getElementById("time").innerHTML = dt.toLocaleTimeString();
         document.getElementById("date").innerHTML = dt.toLocaleDateString();
@@ -281,6 +306,16 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
         xmldoc = xmlResponse.getElementsByTagName("C3");
         message = xmldoc[0].firstChild.nodeValue;
         document.getElementById("char3").innerHTML=message;
+
+        // Door State
+        xmldoc = xmlResponse.getElementsByTagName("DS");
+        message = xmldoc[0].firstChild.nodeValue;
+        if (message==1){
+          document.getElementById("doorState").style.backgroundColor='#008000';
+        } else {
+          document.getElementById("doorState").style.backgroundColor='#FF0000';
+        }
+        document.getElementById("doorState").innerHTML=message
       }
      }
   
