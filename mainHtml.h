@@ -247,7 +247,8 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
             button.setAttribute('class', 'btn');
             button.setAttribute('id', 'btn');
             // f strings equivalent in here: https://www.geeksforgeeks.org/python/javascript-equivalent-of-python-f-string/ 
-            const functionParamString = "buttonPress('"+charKeys[x][y]+"')";
+  
+            const functionParamString = "buttonPress('"+x+","+y+"')";
             button.setAttribute('onclick', functionParamString); // double checked with https://www.geeksforgeeks.org/javascript/javascript-pass-string-parameter-in-onclick-function/ 
             button.innerHTML=charKeys[x][y];
 
@@ -310,12 +311,14 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
         // Door State
         xmldoc = xmlResponse.getElementsByTagName("DS");
         message = xmldoc[0].firstChild.nodeValue;
-        if (message==1){
-          document.getElementById("doorState").style.backgroundColor='#008000';
-        } else {
+        if (message=='1'){
           document.getElementById("doorState").style.backgroundColor='#FF0000';
+          document.getElementById("doorState").innerHTML='Locked';
+        } else {
+          document.getElementById("doorState").style.backgroundColor='#008000';
+          document.getElementById("doorState").innerHTML='Unlocked';
         }
-        document.getElementById("doorState").innerHTML=message
+        
       }
      }
   
@@ -337,10 +340,10 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
     }
     
     // handle numpad inputs through html
-    function buttonPress(inputChar){
+    function buttonPress(charIndex){
       var xhttp = new XMLHttpRequest();
       var message;
-      xhttp.open("PUT", "/BUTTONPRESS?VALUE="+inputChar, true);
+      xhttp.open("PUT", "/BUTTONPRESS?VALUE="+charIndex, true);
       xhttp.send();
     }
   

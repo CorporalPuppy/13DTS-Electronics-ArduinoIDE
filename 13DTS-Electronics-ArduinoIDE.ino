@@ -319,6 +319,7 @@ void sendXML(){
   // handle door state data
   int isLockedBit;
   if (isLocked){isLockedBit=1;}else{isLockedBit=0;}
+  Serial.println(isLockedBit);
   sprintf(buf, "<DS>%d</DS>\n", isLockedBit);
   strcat(XML, buf);
 
@@ -369,7 +370,7 @@ void handleLEDStates(){
   if (isLocked){
     digitalWrite(redLedPin, HIGH);
     digitalWrite(greenLedPin, LOW);
-  } else{
+  } else {
     digitalWrite(redLedPin, LOW);
     digitalWrite(greenLedPin, HIGH);
   }
@@ -377,7 +378,13 @@ void handleLEDStates(){
 
 void proccesButton(){
   String inputChar = server.arg("VALUE");
-  Serial.println(inputChar);
-  handleNewCharInput(inputChar[0]);
+  int x_index = atoi(&inputChar[0]); // https://www.geeksforgeeks.org/cpp/cpp-program-for-char-to-int-conversion/ 
+  int y_index = atoi(&inputChar[2]);
+  char inputtedChar = keys[x_index][y_index];
+
+  Serial.println(inputtedChar);
+  
+  handleNewCharInput(inputtedChar);
+  //handleNewCharInput(inputChar[0]);
   server.send(200, "text/plain", "OK");
 }
