@@ -6,25 +6,33 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
 <title>Web Page Update Demo</title>
 
   <style>
+  	.center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
     table {
       position: relative;
       width:100%;
       border-spacing: 0px;
     }
     tr {
-      border: 1px solid white;
+   
       font-family: "Verdana", "Arial", sans-serif;
       font-size: 20px;
+      
     }
     th {
       height: 20px;
       padding: 3px 15px;
       background-color: #343a40;
       color: #FFFFFF !important;
+ 
       }
     td {
       height: 20px;
        padding: 3px 15px;
+ 
     }
     .tabledata {
       font-size: 24px;
@@ -37,6 +45,7 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
       line-height: 20px;
       transition: all 200ms ease-in-out;
       background-color: #00AA00;
+   
     }
     .fanrpmslider {
       width: 30%;
@@ -158,7 +167,7 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
     <header>
       <div class="navbar fixed-top">
           <div class="container">
-            <div class="navtitle">Sensor Monitor</div>
+            <div class="navtitle">Door Toggler Dashboard</div>
             <div class="navdata" id = "date">mm/dd/yyyy</div>
             <div class="navheading">DATE</div><br>
             <div class="navdata" id = "time">00:00:00</div>
@@ -169,9 +178,8 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
     </header>
   
     <main class="container" style="margin-top:70px">
-      <div class="category">Readings State</div>
-      <div style="border-radius: 10px !important;">
-        <table style="width: 50%;">
+      <div style="border-radius: 10px !important;" class="center">
+        <table style="width: 50%;" class='center'>
           <colgroup>
             <col span="1" style="background-color:rgb(230,230,230); width: 20%; color:#000000 ;">
             <col span="1" style="background-color:rgb(200,200,200); width: 15%; color:#000000 ;">
@@ -192,8 +200,8 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
         </table>
       </div>
 
-      <div class="category">Numpad Readings</div>
-      <div style="border-radius: 10px !important;">
+      <div class="category center">Numberpad Monitor</div>
+      <div style="border-radius: 10px !important;" class="center">
         <table style="width: 50%;">
             <tr>
               <td><div class="tabledata" id="char0"></div></td>
@@ -204,13 +212,13 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
         </table>
       </div>
 
-      <div class="category">Numpad Keys</div>
-      <div id="numpadContainer">
+      <div class="category center">Numberpad Keys</div>
+      <div class="center">
       	<table id="numpadTable"></table>
       </div>
     </main>
 
-    <footer div class="foot" id = "temp" >ESP32 Web Page Creation and Data Update Demo</div></footer>
+    <footer div class="foot" id = "temp" >&#169; 2026 - Elijah Misa - 13DTS - Electronics Demo Website</div></footer>
   
   </body>
 
@@ -239,7 +247,7 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
 
     for(var x=0; x<rows; x++){
     	var tableRow = doc.createElement('tr');
-        
+        tableRow.setAttribute('class', 'center');
         for(var y=0; y<cols; y++){
         	var button = doc.createElement('button');
       
