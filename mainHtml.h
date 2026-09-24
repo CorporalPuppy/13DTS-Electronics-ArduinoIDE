@@ -3,7 +3,11 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
 <!DOCTYPE html>
 <html lang="en" class="js-focus-visible">
 
-<title>Web Page Update Demo</title>
+<head>
+  <title>Web Page Update Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
 
   <style>
   	.center {
@@ -123,16 +127,20 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
     }
   
     .btn {
+      width: 100%;
+      height: 70px;
       background-color: #444444;
       border: none;
       color: white;
-      padding: 10px 20px;
+      padding: 10px;
       text-align: center;
       text-decoration: none;
-      display: inline-block;
-      font-size: 16px;
-      margin: 4px 2px;
+      display: block;
+      font-size: 28px;
+      margin: 0;
       cursor: pointer;
+      box-sizing: border-box;
+      border-radius: 5px;
     }
     .foot {
       font-family: "Verdana", "Arial", sans-serif;
@@ -144,8 +152,11 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
       line-height: 20px;
     }
     .container {
-      max-width: 1800px;
-      margin: 0 auto;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0 10px;
+      box-sizing: border-box;
     }
     table tr:first-child th:first-child {
       border-top-left-radius: 5px;
@@ -160,6 +171,19 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
       border-bottom-right-radius: 5px;
     }
     
+
+    #numpadTable {
+      width: 100%;
+      max-width: 900px;
+      table-layout: fixed;
+      margin: 0 auto;
+    }
+
+    #numpadTable td {
+      width: 25%;
+      padding: 4px;
+    }
+
   </style>
 
   <body style="background-color: #efefef" onload="process()">
@@ -179,7 +203,7 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
   
     <main class="container" style="margin-top:70px">
       <div style="border-radius: 10px !important;" class="center">
-        <table style="width: 50%;" class='center'>
+        <table style="width: 100%;" class='center'>
           <colgroup>
             <col span="1" style="background-color:rgb(230,230,230); width: 20%; color:#000000 ;">
             <col span="1" style="background-color:rgb(200,200,200); width: 15%; color:#000000 ;">
@@ -202,7 +226,7 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
 
       <div class="category center">Numberpad Monitor</div>
       <div style="border-radius: 10px !important;" class="center">
-        <table style="width: 50%;">
+        <table style="width: 100%;">
             <tr>
               <td><div class="tabledata" id="char0"></div></td>
               <td><div class="tabledata" id="char1"></div></td>
@@ -247,21 +271,20 @@ const char PAGE_MAIN[] PROGMEM = R"=====(
 
     for(var x=0; x<rows; x++){
     	var tableRow = doc.createElement('tr');
-        tableRow.setAttribute('class', 'center');
-        for(var y=0; y<cols; y++){
-        	var button = doc.createElement('button');
-      
-            button.setAttribute('type', 'button');
-            button.setAttribute('class', 'btn');
-            button.setAttribute('id', 'btn');
-            // f strings equivalent in here: https://www.geeksforgeeks.org/python/javascript-equivalent-of-python-f-string/ 
-  
-            const functionParamString = "buttonPress('"+x+","+y+"')";
-            button.setAttribute('onclick', functionParamString); // double checked with https://www.geeksforgeeks.org/javascript/javascript-pass-string-parameter-in-onclick-function/ 
-            button.innerHTML=charKeys[x][y];
+      tableRow.setAttribute('class', 'center');
+      for(var y=0; y<cols; y++){
+        var button = doc.createElement('button');
+        button.setAttribute('type', 'button');
+        button.setAttribute('class', 'btn');
+        button.setAttribute('id', 'btn');
+        // f strings equivalent in here: https://www.geeksforgeeks.org/python/javascript-equivalent-of-python-f-string/ 
 
-            tableRow.appendChild(button);
-        }
+        const functionParamString = "buttonPress('"+x+","+y+"')";
+        button.setAttribute('onclick', functionParamString); // double checked with https://www.geeksforgeeks.org/javascript/javascript-pass-string-parameter-in-onclick-function/ 
+        button.innerHTML=charKeys[x][y];
+
+        tableRow.appendChild(button);
+      }
         
         docFrag.appendChild(tableRow);
     }

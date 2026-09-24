@@ -139,8 +139,6 @@ void setup() {
   // LED & Button Setups
   pinMode(greenLedPin, OUTPUT);
   pinMode(redLedPin, OUTPUT);
-  pinMode(blueButtonPin, INPUT_PULLDOWN);
-  pinMode(redButtonPin, INPUT_PULLDOWN);
 
   myservo.attach(servoPin);
   myservo.write(servoPos);
