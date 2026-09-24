@@ -18,7 +18,7 @@ const int buzzerPin = 21;
 // Servo
 const int servoPin = 18;
 Servo myservo;
-int servoPos = 0;
+int servoPos = 10;
 int closedPos = 110;
 int openPos = 10;
 
@@ -146,6 +146,7 @@ void setup() {
   myservo.write(servoPos);
   pinMode(buzzerPin, OUTPUT);
 
+  handleLEDStates();
   Serial.println("Finished Setup");
 }
 
@@ -375,6 +376,7 @@ void handleLEDStates(){
     digitalWrite(greenLedPin, HIGH);
   }
 }
+
 
 void proccesButton(){
   String inputChar = server.arg("VALUE");
